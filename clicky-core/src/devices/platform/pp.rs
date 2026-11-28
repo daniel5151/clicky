@@ -76,6 +76,7 @@ pub mod common {
 
     #[derive(Debug, Copy, Clone, PartialEq, Eq)]
     pub enum PpModel {
+        Pp5002,
         Pp5020,
         Pp5022,
     }
@@ -83,6 +84,7 @@ pub mod common {
     impl PpModel {
         pub fn iram_size(self) -> usize {
             match self {
+                PpModel::Pp5002 => 96 * 1024,
                 PpModel::Pp5020 => 96 * 1024,
                 PpModel::Pp5022 => 128 * 1024,
             }
@@ -90,6 +92,7 @@ pub mod common {
 
         pub fn id(self) -> &'static [u8; 8] {
             match self {
+                PpModel::Pp5002 => b"PP5002D ",
                 PpModel::Pp5020 => b"PP5020D ",
                 PpModel::Pp5022 => b"PP5022C ",
             }
